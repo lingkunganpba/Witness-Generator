@@ -10,16 +10,24 @@ from core.tampilan import tabel_alat, tabel_baris, tabel_butir, tabel_peringatan
 
 
 @st.cache_data(show_spinner=False)
-def _baca(data: bytes):
+def _baca(data: bytes, pecah: bool = True):
     try:
-        return read_form_a1(data), None
+        return read_form_a1(data, pecah_multi_analit=pecah), None
     except ReaderError as exc:
         return None, str(exc)
 
 
 def tampilkan(file) -> None:
     """Tampilkan hasil bacaan untuk file yang diunggah (objek dengan .name dan .getvalue())."""
-    hasil, galat = _baca(file.getvalue())
+    pecah = st.checkbox(
+        "Pecah parameter yang memuat banyak analit (dipisah koma)",
+        value=True,
+        help="Contoh: 'Ni, Co, Fe' menjadi 3 butir. Koma penanda posisi dalam nama kimia "
+        "(mis. 2,3-Dichlorobiphenyl) tidak pernah memisahkan. Matikan untuk menjadikan satu baris "
+        "parameter di Form A1 sebagai satu butir.",
+        key="pecah_analit",
+    )
+    hasil, galat = _baca(file.getvalue(), pecah)
     if galat:
         st.error(galat)
         return
