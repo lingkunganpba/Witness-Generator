@@ -36,7 +36,7 @@ def tabel_butir(hasil: ReadResult, semua_kolom: bool = False) -> pd.DataFrame:
             "Bidang": _asal(b.bidang, b.bidang_asal),
             "Produk": _asal(b.produk, b.produk_asal),
             "Parameter": b.parameter,
-            "Metode asli": _t(b.metode_asli),
+            "Metode asli": _asal(b.metode_asli, b.metode_asal),
             "Baris": b.baris_sumber,
         }
         if semua_kolom:
@@ -49,6 +49,7 @@ def tabel_butir(hasil: ReadResult, semua_kolom: bool = False) -> pd.DataFrame:
                     "Keterangan": _t(b.keterangan),
                     "Bukti verifikasi/validasi": _t(b.bukti_validasi),
                     "Jumlah pekerjaan": _t(b.jumlah_pekerjaan),
+                    "Rentang ukur (baris parameter)": _t(b.rentang_ukur),
                     "Alat tertaut": "; ".join(nama_alat[i] for i in b.alat_ids),
                 }
             )
@@ -67,7 +68,7 @@ def tabel_alat(hasil: ReadResult, hanya_review: bool = False) -> pd.DataFrame:
                 "Alat": _t(a.nama),
                 "Rentang ukur": _t(a.rentang),
                 "Ditautkan ke": a.ditautkan_ke,
-                "Baris": a.baris,
+                "Baris": str(a.baris) if a.baris_akhir == a.baris else f"{a.baris}–{a.baris_akhir}",
                 "Status": a.status,
                 "Catatan": a.catatan,
             }
@@ -79,6 +80,8 @@ def tabel_baris(hasil: ReadResult) -> pd.DataFrame:
     baris = []
     for b in hasil.baris:
         label = LABEL_JENIS.get(b.klasifikasi, b.klasifikasi)
+        if b.klasifikasi == PARAMETER and b.catatan.startswith("Metode (D) diwarisi"):
+            label += " (metode diwarisi)"
         if b.ada_alat and b.klasifikasi in (PARAMETER, SUBJUDUL):
             label += " + alat"
         baris.append(
