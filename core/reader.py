@@ -204,14 +204,25 @@ def _rapikan(teks: str) -> str:
 
 
 def pecah_analit(teks: str) -> list:
-    """Pecah teks parameter per koma/titik koma di luar tanda kurung."""
+    """Pecah teks parameter per koma/titik koma di luar tanda kurung.
+
+    Koma yang merupakan penanda posisi dalam nama kimia TIDAK memisahkan, yaitu koma di antara
+    angka/tanda aksen dan angka berikutnya tanpa spasi, mis. "2,3-Dichlorobiphenyl" atau
+    "2,2',5-Trichlorobiphenyl".
+    """
     bagian, saat_ini, kedalaman = [], [], 0
-    for ch in teks:
+    for idx, ch in enumerate(teks):
         if ch in "([{":
             kedalaman += 1
         elif ch in ")]}":
             kedalaman = max(0, kedalaman - 1)
-        if ch in ",;" and kedalaman == 0:
+        posisi_kimia = (
+            ch == ","
+            and idx > 0 and idx + 1 < len(teks)
+            and (teks[idx - 1].isdigit() or teks[idx - 1] in "'\u2032\u2019")
+            and teks[idx + 1].isdigit()
+        )
+        if ch in ",;" and kedalaman == 0 and not posisi_kimia:
             bagian.append("".join(saat_ini))
             saat_ini = []
         else:
@@ -313,7 +324,7 @@ def _cari_batas(ws, mulai: int):
 # -------------------------------------------------------------------------- utama
 
 
-def read_form_a1(data: bytes, nama_sheet: str = NAMA_SHEET) -> ReadResult:
+def read_form_a1(data: bytes, nama_sheet: str = NAMA_SHEET, pecah_multi_analit: bool = True) -> ReadResult:
     ws, sheet_lain = _buka_sheet(data, nama_sheet)
     baris_header = _cari_header(ws)
     baris_awal = baris_header + 1
@@ -473,7 +484,7 @@ def read_form_a1(data: bytes, nama_sheet: str = NAMA_SHEET) -> ReadResult:
             peringatan.append(
                 Peringatan(PERLU_REVIEW, br, "Bidang atau Produk belum ada nilainya untuk parameter ini (tidak ada nilai di baris atasnya).")
             )
-        analit = pecah_analit(c)
+        analit = pecah_analit(c) if pecah_multi_analit else [_rapikan(c)]
         if len(analit) > 1:
             peringatan.append(
                 Peringatan(
