@@ -29,8 +29,13 @@ def tampilkan(file) -> None:
     st.caption(
         f'Worksheet "{hasil.nama_sheet}" · header di baris {hasil.baris_header} · '
         f"area data baris {hasil.baris_awal}–{hasil.baris_akhir} "
-        f'(berhenti sebelum baris {hasil.baris_ketentuan} "Ketentuan :")'
+        f'(berhenti sebelum baris {hasil.baris_penutup} "{hasil.teks_penutup}")'
     )
+    if hasil.sheet_lain:
+        st.caption(
+            "Hanya worksheet di atas yang dibaca. Worksheet lain di file ini diabaikan: "
+            + ", ".join(hasil.sheet_lain) + "."
+        )
 
     k1, k2, k3, k4 = st.columns(4)
     k1.metric("Parameter di sumber", r["parameter_sumber"])
@@ -46,16 +51,17 @@ def tampilkan(file) -> None:
         semua = st.checkbox("Tampilkan semua kolom", key="semua_kolom")
         st.dataframe(tabel_butir(hasil, semua), hide_index=True, width="stretch")
         st.caption(
-            "↓ = nilai diteruskan dari baris di atasnya (Bidang/Produk hanya diisi sekali di Form A1). "
-            "Teks metode ditampilkan persis seperti di sumber."
+            "↓ = nilai diteruskan dari baris di atasnya atau dari sel gabungan (mis. Bidang/Produk/Metode tidak "
+            "diulang di Form A1). Teks metode ditampilkan persis seperti di sumber."
         )
 
     with tab2:
         hanya = st.checkbox("Hanya yang perlu review", key="alat_review")
         st.dataframe(tabel_alat(hasil, hanya), hide_index=True, width="stretch")
         st.caption(
-            "Alat ditautkan otomatis hanya jika jelas (blok bernomor 1., 2., ... yang memuat tepat "
-            "satu baris parameter). Selebihnya ditandai Perlu review dan tidak ditautkan."
+            "Alat ditautkan otomatis hanya jika jelas: blok bernomor 1., 2., ... yang memuat tepat satu baris "
+            "parameter, atau alat yang berada dalam blok sel gabungan milik tepat satu parameter. "
+            "Selebihnya ditandai Perlu review dan tidak ditautkan."
         )
 
     with tab3:
