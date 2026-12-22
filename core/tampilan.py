@@ -107,3 +107,54 @@ def tabel_peringatan(hasil: ReadResult, hanya_review: bool = False) -> pd.DataFr
             continue
         baris.append({"Tingkat": p.tingkat, "Baris": "" if p.baris is None else str(p.baris), "Keterangan": p.pesan})
     return pd.DataFrame(baris, columns=["Tingkat", "Baris", "Keterangan"])
+
+
+# ------------------------------------------------------------------ Tahap 2: klasifikasi
+def tabel_klasifikasi(hasil, klas, status_dipilih=None) -> pd.DataFrame:
+    """Hasil klasifikasi per butir. status_dipilih: daftar status yang ditampilkan (None = semua)."""
+    butir = {b.scope_id: b for b in hasil.butir}
+    baris = []
+    for k in klas:
+        if status_dipilih is not None and k.status not in status_dipilih:
+            continue
+        b = butir[k.scope_id]
+        baris.append(
+            {
+                "ID": k.scope_id,
+                "Bidang": _t(b.bidang),
+                "Produk": _t(b.produk),
+                "Parameter": b.parameter,
+                "Metode asli": _t(b.metode_asli),
+                "Teknik": "; ".join(k.teknik),
+                "Status": k.status,
+                "Aturan": ", ".join(k.aturan_id),
+                "Usulan dari metode": "; ".join(k.usulan_metode),
+                "Usulan dari alat": "; ".join(k.usulan_alat),
+                "Catatan": k.catatan,
+                "Baris": b.baris_sumber,
+            }
+        )
+    return pd.DataFrame(baris)
+
+
+KOLOM_KELOMPOK = [
+    "Metode asli", "Jumlah butir", "Parameter berbeda", "Contoh parameter",
+    "Usulan dari metode", "Usulan dari alat", "Konteks parameter (opsional)", "Teknik (pisahkan dengan ;)",
+]
+
+
+def tabel_kelompok(kelompok: list) -> pd.DataFrame:
+    baris = [
+        {
+            "Metode asli": g["metode_asli"],
+            "Jumlah butir": g["jumlah_butir"],
+            "Parameter berbeda": g["parameter_berbeda"],
+            "Contoh parameter": " | ".join(g["contoh_parameter"]),
+            "Usulan dari metode": "; ".join(g["usulan_metode"]),
+            "Usulan dari alat": "; ".join(g["usulan_alat"]),
+            "Konteks parameter (opsional)": "",
+            "Teknik (pisahkan dengan ;)": "",
+        }
+        for g in kelompok
+    ]
+    return pd.DataFrame(baris, columns=KOLOM_KELOMPOK)

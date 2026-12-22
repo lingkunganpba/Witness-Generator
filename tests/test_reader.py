@@ -119,3 +119,98 @@ def test_kesalahan_sheet_tidak_ada():
 def test_kesalahan_tanpa_ketentuan():
     with pytest.raises(ReaderError, match="Ketentuan"):
         read_form_a1(_buat(ketentuan=False))
+
+
+# ---------------------------------------------------------------- format lain (lab lingkungan)
+LOKASI2 = [os.environ.get("FORM_A1_LINGKUNGAN", ""), "contoh/form_A1_lingkungan.xlsx",
+           "/mnt/user-data/uploads/Test_UPT-Lab-DLH-Kab-Bogor.xlsx"]
+CONTOH2 = next((p for p in LOKASI2 if p and os.path.exists(p)), None)
+butuh_contoh2 = pytest.mark.skipif(CONTOH2 is None, reason="file contoh lingkungan tidak ada")
+
+
+@pytest.fixture(scope="module")
+def hasil2():
+    with open(CONTOH2, "rb") as f:
+        return read_form_a1(f.read())
+
+
+@butuh_contoh2
+def test_lingkungan_header_dan_batas(hasil2):
+    assert hasil2.baris_header == 18 and hasil2.baris_awal == 19 and hasil2.baris_akhir == 91
+    assert hasil2.baris_penutup == 92 and hasil2.baris_ketentuan == 97
+    assert hasil2.nama_sheet == "RL-Lab Uji"
+    assert "RL-LabLing" in hasil2.sheet_lain and "RL-Lab Uji" not in hasil2.sheet_lain
+
+
+@butuh_contoh2
+def test_lingkungan_parameter_dan_metode_diwarisi(hasil2):
+    r = hasil2.ringkasan()
+    assert r["parameter_sumber"] == 34 and r["butir"] == 34
+    kimia = {b.baris_sumber: b for b in hasil2.butir}
+    for br in (37, 38, 39, 40, 41):
+        assert kimia[br].metode_asli == kimia[36].metode_asli == "SNI 6989.84-2019"
+        assert kimia[br].metode_asal == "diwarisi"
+    assert kimia[36].metode_asal == "asli" and kimia[54].metode_asal == "gabungan"
+    assert {kimia[br].parameter for br in (37, 38, 39, 40, 41)} == {
+        "Mn Terlarut", "Cu Terlarut", "Zn Terlarut", "Pb Terlarut", "Cd Terlarut"}
+
+
+@butuh_contoh2
+def test_lingkungan_bidang_produk(hasil2):
+    kimia = {b.baris_sumber: b for b in hasil2.butir}
+    assert kimia[19].bidang == "Fisika" and kimia[28].bidang == "Kimia"
+    assert kimia[19].produk.startswith("Air permukaan") and kimia[57].produk.strip() == "Air limbah"
+    assert kimia[37].bidang == "Kimia" and kimia[37].produk.startswith("Air permukaan")
+
+
+@butuh_contoh2
+def test_lingkungan_alat(hasil2):
+    assert len(hasil2.alat) == 31
+    review = sorted(a.baris for a in hasil2.alat if a.status != "Jelas")
+    assert review == [36, 53, 54, 71]  # blok dengan lebih dari satu parameter
+    tss = [a for a in hasil2.alat if a.baris_parameter == 19]
+    assert [(a.baris, a.baris_akhir) for a in tss] == [(19, 20), (21, 22)]  # baris lanjutan digabung
+    assert tss[0].nama.startswith("a. oven") and "suhu" in tss[0].nama
+    suhu = next(a for a in hasil2.alat if a.baris == 23)
+    assert suhu.nama == "termometer" and suhu.baris_parameter == 23  # tidak ikut item sebelumnya
+
+
+@butuh_contoh2
+def test_lingkungan_peringatan(hasil2):
+    pesan = " ".join(p.pesan for p in hasil2.peringatan)
+    assert "Lokasi Kegiatan Laboratorium" in pesan  # kolom di luar A–I dilaporkan, tidak dibaca
+    assert "diwarisi dari baris 36" in pesan and "329" in pesan
+
+
+def test_nama_sheet_toleran_dan_hanya_sheet_lab_uji():
+    assert read_form_a1(_buat(sheet="RL-LabUji")).nama_sheet == "RL-LabUji"
+    assert read_form_a1(_buat(sheet="rl lab uji")).nama_sheet == "rl lab uji"
+    with pytest.raises(ReaderError, match="tidak ditemukan"):
+        read_form_a1(_buat(sheet="RL-LabLing"))
+
+
+def test_header_di_baris_jauh():
+    wb = load_workbook(io.BytesIO(_buat()))
+    ws = wb.active
+    ws.insert_rows(1, amount=30)  # header turun ke baris 31
+    buf = io.BytesIO()
+    wb.save(buf)
+    r = read_form_a1(buf.getvalue())
+    assert r.baris_header == 31 and len(r.butir) == 1
+
+
+def test_nama_kimia_dengan_koma_posisi_tidak_terpecah():
+    assert pecah_analit("2,3-Dichlorobiphenyl") == ["2,3-Dichlorobiphenyl"]
+    assert pecah_analit("2,2',5-Trichlorobiphenyl") == ["2,2',5-Trichlorobiphenyl"]
+    assert pecah_analit("2,2',4,4',5-Pentachlorobiphenyl") == ["2,2',4,4',5-Pentachlorobiphenyl"]
+    assert pecah_analit("2,3-Dichlorobiphenyl, 2,4-Dichlorobiphenyl") == ["2,3-Dichlorobiphenyl", "2,4-Dichlorobiphenyl"]
+    assert pecah_analit("SiO2, Al2O3, Cr2O3") == ["SiO2", "Al2O3", "Cr2O3"]
+    assert pecah_analit("Al2O3,Cr2O3") == ["Al2O3", "Cr2O3"]
+
+
+@butuh_contoh
+def test_pecah_dimatikan():
+    with open(CONTOH, "rb") as f:
+        r = read_form_a1(f.read(), pecah_multi_analit=False)
+    assert len(r.butir) == 6 and r.ringkasan()["parameter_sumber"] == 6
+    assert r.butir[1].parameter == "Ni, Co, Fe, CaO, MgO, SiO2, Al2O3, Cr2O3"

@@ -21,7 +21,7 @@ class F:
     def getvalue(self):
         {isi}
 
-app.tampilkan(F())
+app.halaman(F())
 """
 
 
@@ -37,9 +37,11 @@ def test_tampilan_hasil():
     skrip = SKRIP.format(akar=str(AKAR), nama="form_A1.xlsx", isi=f"return open({CONTOH!r}, 'rb').read()")
     at = AppTest.from_string(skrip).run(timeout=60)
     assert not at.exception
-    assert len(at.tabs) == 4
-    assert [m.value for m in at.metric] == ["6", "13", "21 / 22", "6"]
-    assert len(at.dataframe) == 4
+    assert [m.value for m in at.metric][:4] == ["6", "13", "21 / 22", "6"]
+    # Tahap 2 dengan kamus kosong: tidak ada yang Teridentifikasi dan tidak ada teknik yang dikarang
+    assert [m.value for m in at.metric][4:9] == ["13", "0", "12", "1", "0"]
+    assert any(b.label == "Tambahkan baris yang terisi ke kamus" for b in at.button)
+    assert len(at.dataframe) >= 5
 
 
 def test_tampilan_file_rusak():
