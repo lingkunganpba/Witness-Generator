@@ -1,4 +1,764 @@
 {
   "versi": 1,
-  "aturan": []
+  "aturan": [
+    {
+      "id": "K001",
+      "teks_metode": "US EPA Method 8081 B (2007)",
+      "konteks_parameter": "",
+      "teknik": [
+        "GC-ECD"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K002",
+      "teks_metode": "US EPA Method 8082 A (2007)",
+      "konteks_parameter": "",
+      "teknik": [
+        "GC-ECD"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K003",
+      "teks_metode": "US EPA Method 8260 D (2018)",
+      "konteks_parameter": "",
+      "teknik": [
+        "GC-MS"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K004",
+      "teks_metode": "US EPA Method 8270 E (2018)",
+      "konteks_parameter": "",
+      "teknik": [
+        "GC-MS"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K005",
+      "teks_metode": "SM APHA 24th Ed, 3125 B, 2023",
+      "konteks_parameter": "",
+      "teknik": [
+        "ICP-MS"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K006",
+      "teks_metode": "SM APHA 24th Ed, 3120 B, 2023",
+      "konteks_parameter": "",
+      "teknik": [
+        "ICP-OES"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K007",
+      "teks_metode": "ASTM C136-06",
+      "konteks_parameter": "",
+      "teknik": [
+        "SIEVEING"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K008",
+      "teks_metode": "US EPA Method 8015 C (2007)",
+      "konteks_parameter": "",
+      "teknik": [
+        "GC-FID"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K009",
+      "teks_metode": "ASTM 6349-13",
+      "konteks_parameter": "",
+      "teknik": [
+        "ICP-OES"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K010",
+      "teks_metode": "SKALAR Method 461-032",
+      "konteks_parameter": "",
+      "teknik": [
+        "SKALAR"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K011",
+      "teks_metode": "US EPA Method 6020 B (2014)",
+      "konteks_parameter": "",
+      "teknik": [
+        "ICP-MS"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K012",
+      "teks_metode": "US EPA Method 29 (2017)",
+      "konteks_parameter": "",
+      "teknik": [
+        "ICP-OES"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K013",
+      "teks_metode": "SNI 7117-20: 2009",
+      "konteks_parameter": "",
+      "teknik": [
+        "ICP-OES"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K014",
+      "teks_metode": "US EPA Methylene Blue Method 8131",
+      "konteks_parameter": "",
+      "teknik": [
+        "Spektrofotometri"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K015",
+      "teks_metode": "SKALAR Method 156-301w/r",
+      "konteks_parameter": "",
+      "teknik": [
+        "SKALAR"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K016",
+      "teks_metode": "US EPA Method 7473 (2007)",
+      "konteks_parameter": "",
+      "teknik": [
+        "ICP-OES"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K017",
+      "teks_metode": "IKM.SKY-224 (Ion Chromatography)",
+      "konteks_parameter": "",
+      "teknik": [
+        "Ion Chromatography"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K018",
+      "teks_metode": "SM APHA 24th Ed, 2340 C, 2023",
+      "konteks_parameter": "",
+      "teknik": [
+        "Titrimetri"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K019",
+      "teks_metode": "IKM.SKY-160 (Flow Injection Analysis)",
+      "konteks_parameter": "",
+      "teknik": [
+        "Spektrofotometer UV-Vis"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K020",
+      "teks_metode": "SKALAR Method I295-004",
+      "konteks_parameter": "",
+      "teknik": [
+        "SKALAR"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K021",
+      "teks_metode": "SM APHA 24th Ed, 4500-P E, 2023",
+      "konteks_parameter": "",
+      "teknik": [
+        "Spektrofotometer UV-Vis"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K022",
+      "teks_metode": "ASTM D7678-17",
+      "konteks_parameter": "",
+      "teknik": [
+        "FTIR"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K023",
+      "teks_metode": "SM APHA 24th Ed, 2540 D, 2023",
+      "konteks_parameter": "",
+      "teknik": [
+        "Gravimetri"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K024",
+      "teks_metode": "SM APHA 24th Ed, 3500 Cr B, 2023",
+      "konteks_parameter": "",
+      "teknik": [
+        "Spektrofotometer UV-Vis"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K025",
+      "teks_metode": "US EPA Method 0030 (1986)",
+      "konteks_parameter": "",
+      "teknik": [
+        "GC-MS"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K026",
+      "teks_metode": "ISO 9308-1: 2014",
+      "konteks_parameter": "",
+      "teknik": [
+        "Filtrasi Membran"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K027",
+      "teks_metode": "SKALAR Method 167-CHI",
+      "konteks_parameter": "",
+      "teknik": [
+        "SKALAR"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K028",
+      "teks_metode": "SM APHA 24th Ed, 5540 C, 2023",
+      "konteks_parameter": "",
+      "teknik": [
+        "Spektrofotometer UV-Vis"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K029",
+      "teks_metode": "SNI 06-6989.22: 2004",
+      "konteks_parameter": "",
+      "teknik": [
+        "Titrimetri"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K030",
+      "teks_metode": "US EPA Method 9056 A (2007)",
+      "konteks_parameter": "",
+      "teknik": [
+        "Ion Chromatography"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K031",
+      "teks_metode": "IKM.SKY-101 (Spektrofotometri)",
+      "konteks_parameter": "",
+      "teknik": [
+        "Spektrofotometer UV-Vis"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K032",
+      "teks_metode": "IKM.SKY-138 (Ekstraksi)",
+      "konteks_parameter": "",
+      "teknik": [
+        "Preparasi"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K033",
+      "teks_metode": "IKM.SKY-172 (Ekstraksi)",
+      "konteks_parameter": "",
+      "teknik": [
+        "Preparasi"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K034",
+      "teks_metode": "NIOSH Method 1501:2003",
+      "konteks_parameter": "",
+      "teknik": [
+        "GC-MS"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K035",
+      "teks_metode": "OSHA Method ID-125G",
+      "konteks_parameter": "",
+      "teknik": [
+        "ICP-OES"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K036",
+      "teks_metode": "SKALAR Method 497-001",
+      "konteks_parameter": "",
+      "teknik": [
+        "SKALAR"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K037",
+      "teks_metode": "SKALAR Method I233-001",
+      "konteks_parameter": "",
+      "teknik": [
+        "SKALAR"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K038",
+      "teks_metode": "SM APHA 24th Ed, 2120 C, 2023",
+      "konteks_parameter": "",
+      "teknik": [
+        "Spektrofotometer UV-Vis"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K039",
+      "teks_metode": "SM APHA 24th Ed, 2130 B, 2023",
+      "konteks_parameter": "",
+      "teknik": [
+        "Nefelometri"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K040",
+      "teks_metode": "SM APHA 24th Ed, 2550 B, 2023",
+      "konteks_parameter": "",
+      "teknik": [
+        "Direct Reading"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K041",
+      "teks_metode": "SM APHA 24th Ed, 3030 B, 2023",
+      "konteks_parameter": "",
+      "teknik": [
+        "Preparasi"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K042",
+      "teks_metode": "SM APHA 24th Ed, 4500-Cl- B, 2023",
+      "konteks_parameter": "",
+      "teknik": [
+        "Ion Chromatography"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K043",
+      "teks_metode": "SM APHA 24th Ed, 4500-F- D, 2023",
+      "konteks_parameter": "",
+      "teknik": [
+        "Spektrofotometer UV-Vis"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K044",
+      "teks_metode": "SM APHA 24th Ed, 4500-H+ B, 2023",
+      "konteks_parameter": "",
+      "teknik": [
+        "Direct Reading"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K045",
+      "teks_metode": "SM APHA 24th Ed, 4500-NO2 B, 2023",
+      "konteks_parameter": "",
+      "teknik": [
+        "Spektrofotometer UV-Vis"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K046",
+      "teks_metode": "IKM.SKY-123 (Elektroda)",
+      "konteks_parameter": "",
+      "teknik": [
+        "Direct Reading"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K047",
+      "teks_metode": "IKM.SKY-173 (Ekstraksi)",
+      "konteks_parameter": "",
+      "teknik": [
+        "Ekstraksi"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K048",
+      "teks_metode": "SM APHA 24th Ed, 2510 B, 2023",
+      "konteks_parameter": "",
+      "teknik": [
+        "Direct Reading"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K049",
+      "teks_metode": "SM APHA 24th Ed, 2540 C, 2023",
+      "konteks_parameter": "",
+      "teknik": [
+        "Gravimetri"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K050",
+      "teks_metode": "SM APHA 24th Ed, 4500-O G, 2023",
+      "konteks_parameter": "",
+      "teknik": [
+        "Direct Reading"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K051",
+      "teks_metode": "SM APHA 24th Ed, 5220 D, 2023",
+      "konteks_parameter": "",
+      "teknik": [
+        "Spektrofotometer UV-Vis"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K052",
+      "teks_metode": "SNI 9063: 2022",
+      "konteks_parameter": "",
+      "teknik": [
+        "Sampling"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K053",
+      "teks_metode": "US EPA DPD Method 8021",
+      "konteks_parameter": "",
+      "teknik": [
+        "Kolorimetri"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K054",
+      "teks_metode": "US EPA Method 200.7 (1994)",
+      "konteks_parameter": "",
+      "teknik": [
+        "ICP-MS"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K055",
+      "teks_metode": "US EPA Method 6010 D (2018)",
+      "konteks_parameter": "",
+      "teknik": [
+        "ICP-OES"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K056",
+      "teks_metode": "IKM.SKY-09 (Perhitungan)",
+      "konteks_parameter": "",
+      "teknik": [
+        "Spektrofotometer UV-Vis"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K057",
+      "teks_metode": "SM APHA 24th Ed, 4500-NH3 F, 2023",
+      "konteks_parameter": "",
+      "teknik": [
+        "Spektrofotometer UV-Vis"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K058",
+      "teks_metode": "SM APHA 24th Ed, 4500-P B.5, 2023",
+      "konteks_parameter": "",
+      "teknik": [
+        "Preparasi"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K059",
+      "teks_metode": "SM APHA 24th Ed, 4500-SO42- E, 2023",
+      "konteks_parameter": "",
+      "teknik": [
+        "Spektrofotometer UV-Vis"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K060",
+      "teks_metode": "SM APHA 24th Ed, 5210 B, 2023",
+      "konteks_parameter": "",
+      "teknik": [
+        "Elektrometri"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K061",
+      "teks_metode": "US EPA 40 CFR Appendix F Part 60 Procedure 1 (2023)",
+      "konteks_parameter": "",
+      "teknik": [
+        "Flue Gas Analyzer"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K062",
+      "teks_metode": "US EPA Method 3541 (1994)",
+      "konteks_parameter": "",
+      "teknik": [
+        "Preparasi"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K063",
+      "teks_metode": "US EPA Method 5021 A (2014)",
+      "konteks_parameter": "",
+      "teknik": [
+        "Preparasi"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K064",
+      "teks_metode": "IEC 61619 (1997)",
+      "konteks_parameter": "",
+      "teknik": [
+        "GC-ECD"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K065",
+      "teks_metode": "SM APHA 24th Ed, 2150 B, 2023",
+      "konteks_parameter": "",
+      "teknik": [
+        "Direct Reading"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K066",
+      "teks_metode": "SM APHA 24th Ed, 2320 B, 2023",
+      "konteks_parameter": "",
+      "teknik": [
+        "Titrimetri"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K067",
+      "teks_metode": "SM APHA 24th Ed, 2520 B, 2023",
+      "konteks_parameter": "",
+      "teknik": [
+        "Elektrometri"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K068",
+      "teks_metode": "SM APHA 24th Ed, 4500-NO3 B, 2023",
+      "konteks_parameter": "",
+      "teknik": [
+        "Spektrofotometer UV-Vis"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    },
+    {
+      "id": "K069",
+      "teks_metode": "SM APHA 24th Ed, 9221 B & C, 2023",
+      "konteks_parameter": "",
+      "teknik": [
+        "Fermentasi Tabung Ganda / MPN"
+      ],
+      "cara_cocok": "persis",
+      "status": "Aktif",
+      "catatan": ""
+    }
+  ]
 }
